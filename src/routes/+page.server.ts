@@ -1,7 +1,9 @@
 import { redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 
-// The home page has no content of its own yet: it sends people to the right place
+// Visitors see the public homepage; someone already logged in goes straight to their applications
 export const load: PageServerLoad = ({ locals }) => {
-	redirect(303, locals.user ? '/applications' : '/login');
+	if (locals.user) {
+		redirect(303, '/applications');
+	}
 };

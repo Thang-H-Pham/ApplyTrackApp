@@ -32,7 +32,13 @@
 
 <div class="grid min-h-dvh bg-white text-ink lg:grid-cols-2">
 	<main class="flex flex-col px-6 py-8 sm:px-10">
-		<Logo />
+		<!-- Back to the public homepage -->
+		<a
+			href={resolve('/')}
+			class="self-start rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+		>
+			<Logo />
+		</a>
 
 		<div class="m-auto w-full max-w-sm py-10">
 			<h1 class="font-display text-3xl font-semibold tracking-[0.01em] text-balance">
@@ -130,14 +136,14 @@
 	</main>
 
 	<!-- Hidden below lg so phones go straight to the form -->
-	<aside class="hidden flex-col justify-center bg-brand-dark px-12 py-16 lg:flex xl:px-20">
+	<aside class="hidden flex-col justify-center bg-brand-dark px-12 py-8 lg:flex xl:px-20">
 		<div class="mx-auto w-full max-w-xl">
 			<p
 				class="font-display text-4xl leading-tight font-semibold tracking-[0.01em] text-balance text-white"
 			>
 				From applied to offer, on one board.
 			</p>
-			<p class="mt-4 mb-10 max-w-md text-lg text-white/80">
+			<p class="mt-3 mb-6 max-w-md text-lg text-white/80">
 				See where every application stands and what needs your attention next.
 			</p>
 			<ProductStory />
