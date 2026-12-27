@@ -1,3 +1,29 @@
 @import 'tailwindcss';
+/* Self-hosted fonts, so no request goes to Google Fonts */
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/plus-jakarta-sans';
 /* Tailwind v4 loads plugins from CSS (no tailwind.config.js); this resets form inputs to a stylable base */
 @plugin '@tailwindcss/forms';
+
+/* Design tokens: each --color-x becomes classes like bg-x and text-x */
+@theme {
+	--font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-display:
+		'Bricolage Grotesque Variable', var(--font-sans); /* headlines only: class font-display */
+	--color-ink: #14261f;
+	--color-muted: #55665f;
+	--color-line: #cbd6d1;
+	--color-brand: #0d5c4d;
+	--color-brand-dark: #0a4539;
+	--color-offer: #ffc95c;
+}
+
+@layer base {
+	/* Plus Jakarta Sans has narrow spaces ("Log in" looked like "Login"), so widen them slightly.
+	   Buttons and inputs don't inherit this by default. */
+	body,
+	button,
+	input {
+		word-spacing: 0.1em;
+	}
+}
