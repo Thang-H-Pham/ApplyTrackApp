@@ -1,5 +1,12 @@
 import { fail, redirect } from '@sveltejs/kit';
-import type { Actions } from './$types';
+import type { Actions, PageServerLoad } from './$types';
+
+// Someone who is already logged in doesn't need this page
+export const load: PageServerLoad = ({ locals }) => {
+	if (locals.user) {
+		redirect(303, '/applications');
+	}
+};
 
 export const actions = {
 	login: async ({ request, locals }) => {
@@ -17,7 +24,7 @@ export const actions = {
 			return fail(401, { message: 'Wrong email or password!' });
 		}
 
-		redirect(303, '/');
+		redirect(303, '/applications');
 	},
 
 	signup: async ({ request, locals }) => {
@@ -35,7 +42,7 @@ export const actions = {
 			return fail(400, { message: 'Could not create your account!' });
 		}
 
-		redirect(303, '/');
+		redirect(303, '/applications');
 	},
 
 	// Called from any page by a form with action="/login?/logout"

@@ -3,6 +3,7 @@
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import Logo from '#lib/components/Logo.svelte';
 	import ProductStory from '#lib/components/ProductStory.svelte';
 
 	// `form` is whatever the form action returns, e.g. fail(400, { message, email }).
@@ -31,15 +32,7 @@
 
 <div class="grid min-h-dvh bg-white text-ink lg:grid-cols-2">
 	<main class="flex flex-col px-6 py-8 sm:px-10">
-		<p class="flex items-center gap-2.5 text-lg font-semibold">
-			<!-- Logo: three board columns -->
-			<svg viewBox="0 0 24 24" class="size-6" aria-hidden="true">
-				<rect x="2" y="3" width="5.5" height="18" rx="1.5" class="fill-brand" />
-				<rect x="9.25" y="3" width="5.5" height="12" rx="1.5" class="fill-brand" />
-				<rect x="16.5" y="3" width="5.5" height="7" rx="1.5" class="fill-offer" />
-			</svg>
-			ApplyTrack
-		</p>
+		<Logo />
 
 		<div class="m-auto w-full max-w-sm py-10">
 			<h1 class="font-display text-3xl font-semibold tracking-[0.01em] text-balance">
