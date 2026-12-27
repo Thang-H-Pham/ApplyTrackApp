@@ -105,7 +105,7 @@ Don't commit anything unless I approved. Always ask before commiting.
 - Wk 3 --> AI extract endpoint + validation
 - Wk 4 --> Kanban + status history
 - Wk 5 --> dashboard + tests + CI
-- Wk 6 --> deploy polish, README, demo GIF, add to portfolio
+- Wk 6 --> deploy polish, "Forgot password" (Supabase reset email; needs the live URL + own email service), README, demo GIF, add to portfolio
 
 ## Current status
 
