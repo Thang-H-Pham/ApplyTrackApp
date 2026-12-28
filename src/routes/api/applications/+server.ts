@@ -1,3 +1,5 @@
+import type { Application } from '#lib/applications.ts';
+import { readApplicationInput } from '#lib/server/applicationInput.ts';
 import type { RequestHandler } from './$types';
 
 // POST: save a new application for the logged-in user
@@ -6,19 +8,20 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		return Response.json({ message: 'Please log in' }, { status: 401 });
 	}
 
-	const data = (await request.json()) as { company?: unknown; role?: unknown };
-	const company = data.company;
-	const role = data.role;
-
-	if (typeof company != 'string' || typeof role != 'string' || !company || !role) {
+	const { values, message } = await readApplicationInput(request);
+	if (!values) {
+		return Response.json({ message }, { status: 400 });
+	}
+	// PATCH may leave these out, but a new application needs both
+	if (!values.company || !values.role) {
 		return Response.json({ message: 'Company and role are required' }, { status: 400 });
 	}
 
 	const { data: newApplication, error } = await locals.supabase
 		.from('applications')
-		.insert({ company, role, user_id: locals.user.id })
+		.insert({ ...values, user_id: locals.user.id })
 		.select()
-		.single<{ id: string }>();
+		.single<Application>();
 
 	if (error) {
 		return Response.json(
