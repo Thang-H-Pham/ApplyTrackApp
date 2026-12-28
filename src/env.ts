@@ -5,5 +5,6 @@ import { defineEnvVars } from '@sveltejs/kit/env';
 // `static: true`  -> value inlined at build time (like the old `$env/static/public`)
 export const variables = defineEnvVars({
 	PUBLIC_SUPABASE_URL: { public: true, static: true },
-	PUBLIC_SUPABASE_PUBLISHABLE_KEY: { public: true, static: true }
+	PUBLIC_SUPABASE_PUBLISHABLE_KEY: { public: true, static: true },
+	ANTHROPIC_API_KEY: { public: false, static: false }
 });
