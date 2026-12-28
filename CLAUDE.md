@@ -57,7 +57,7 @@ Don't commit anything unless I approved. Always ask before commiting.
 
 - Svelte 5 with **runes forced on** (`vite.config.ts`): use `$state`, `$derived`, `$props`, `$effect` — not `export let` / `$:`
 - SvelteKit config lives in `vite.config.ts` (`sveltekit({...})` options) — there is no `svelte.config.js`
-- Adapter is still `@sveltejs/adapter-auto`; switch to `@sveltejs/adapter-vercel` when deploying
+- Adapter is `@sveltejs/adapter-vercel`. `npm run build` ends with a symlink `EPERM` error on Windows; the build on Vercel works
 - Tailwind v4 via `@tailwindcss/vite`: CSS-first config, no `tailwind.config.js`; `prettier-plugin-tailwindcss` sorts classes
 - Import aliases in `package.json` `imports`: `#lib` → `src/lib/index`, `#lib/*` → `src/lib/*` (SvelteKit's `$lib` also works)
 - TypeScript `strict`; `.npmrc` has `engine-strict=true`
@@ -109,4 +109,23 @@ Don't commit anything unless I approved. Always ask before commiting.
 
 ## Current status
 
-- Week 1: SvelteKit scaffolded (minimal, TypeScript, Prettier, ESLint, Tailwind + forms). Supabase project created, keys in `.env.local`, `@supabase/supabase-js` installed. Next: schema (`supabase/schema.sql`) + RLS. `@supabase/ssr` still to install for auth.
+Updated 2026-12-28. Live at https://getapplytrack.vercel.app (Vercel deploys every push to `main`).
+Step numbers follow my own Mermaid roadmap.
+
+- [x] Week 1 --> schema, RLS, auth, protected page, deploy, public homepage
+- [x] Week 2 --> CRUD API, application form, list, edit, delete
+- [ ] Week 3 --> 3.1–3.6 built (extract API, paste window, AI-filled form). Left: Checkpoint 3: paste 3 real postings, fix fields, save each
+- [ ] Week 4 --> 4.1 board, 4.2 drag and drop, 4.3 status + history, 4.4 card goes back if save fails, 4.5 notes API, 4.6 detail drawer
+- [ ] Week 5 --> 5.1 dashboard numbers, 5.2 dashboard UI, 5.3 Vitest, 5.4 edge cases, 5.5 CI
+- [ ] Week 6 --> 6.1 production settings, 6.2 loading/empty/error states, 6.3 code review, 6.4 README, 6.5 demo GIF + resume bullet
+
+Ideas, not decided yet: daily AI limit per user, turn "Confirm email" back on in Supabase, account deletion, privacy page.
+
+## When the roadmap is 100% done
+
+Only when every box above is checked (v2 is not part of this). I asked Claude to do this, so it is an
+exception to "README content" on my list. Show me both files before committing.
+
+- [ ] Rewrite `README.md` for recruiters and other developers: what the app does, live link, demo GIF, features, stack, how it works, how to run it, security (RLS, server-only API key), and honestly who built what (me vs. Claude Code)
+- [ ] Rewrite `CLAUDE.md` for the finished project: remove the timeline and old plans, keep the work rules, and describe the code as it really is
+- [ ] Check every command, link and claim against the real code first. Never include keys or private info

@@ -1,4 +1,4 @@
-import type { ApplicationInput } from '#lib/applications.ts';
+import { isRealDate, type ApplicationInput } from '#lib/applications.ts';
 
 // Either the checked values, or a message saying what is wrong
 type Result =
@@ -76,10 +76,4 @@ export async function readApplicationInput(request: Request): Promise<Result> {
 // The list shows this as a clickable link, so block things like "javascript:..."
 function isWebLink(text: string) {
 	return URL.canParse(text) && ['http:', 'https:'].includes(new URL(text).protocol);
-}
-
-// Reading 2027-02-31 gives an invalid date or a different day, so compare with the original text
-function isRealDate(text: string) {
-	const date = new Date(`${text}T00:00:00Z`);
-	return !isNaN(date.getTime()) && date.toISOString().slice(0, 10) === text;
 }

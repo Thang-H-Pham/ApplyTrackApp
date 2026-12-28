@@ -7,12 +7,18 @@
 	import Logo from '#lib/components/Logo.svelte';
 	import LogoutButton from '#lib/components/LogoutButton.svelte';
 	import Modal from '#lib/components/Modal.svelte';
+	import PastePostingModal from '#lib/components/PastePostingModal.svelte';
+	import type { ExtractedJob } from '#lib/server/extractedJob.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
 	// Which window is open, if any. One value, so two can never be open together.
-	type OpenWindow = { kind: 'add' } | { kind: 'edit' | 'delete'; application: Application } | null;
+	type OpenWindow =
+		| { kind: 'paste' }
+		| { kind: 'add'; suggestion?: ExtractedJob }
+		| { kind: 'edit' | 'delete'; application: Application }
+		| null;
 	let openWindow = $state<OpenWindow>(null);
 	let notice = $state('');
 
@@ -30,6 +36,15 @@
 		openWindow = next;
 	}
 </script>
+
+{#snippet addButtons()}
+	<button type="button" onclick={() => show({ kind: 'add' })} class="btn-quiet">
+		Add by hand
+	</button>
+	<button type="button" onclick={() => show({ kind: 'paste' })} class="btn-main">
+		Paste a posting
+	</button>
+{/snippet}
 
 <svelte:head>
 	<title>Applications | ApplyTrack</title>
@@ -51,9 +66,7 @@
 		<div class="flex flex-wrap items-center justify-between gap-4">
 			<h1 class="font-display text-3xl font-semibold tracking-[0.01em]">Applications</h1>
 			{#if data.applications?.length}
-				<button type="button" onclick={() => show({ kind: 'add' })} class="btn-main">
-					Add application
-				</button>
+				<div class="flex flex-wrap gap-3">{@render addButtons()}</div>
 			{/if}
 		</div>
 
@@ -71,10 +84,10 @@
 			{:else if data.applications.length === 0}
 				<div class="rounded-xl border border-dashed border-line px-6 py-16 text-center">
 					<p class="text-lg font-semibold">No applications yet</p>
-					<p class="mt-2 mb-6 text-muted">Add the first internship or co-op you want to track.</p>
-					<button type="button" onclick={() => show({ kind: 'add' })} class="btn-main">
-						Add application
-					</button>
+					<p class="mt-2 mb-6 text-muted">
+						Paste a job posting and AI fills in the details for you.
+					</p>
+					<div class="flex flex-wrap justify-center gap-3">{@render addButtons()}</div>
 				</div>
 			{:else}
 				<ApplicationList
@@ -87,9 +100,19 @@
 	</main>
 </div>
 
-{#if openWindow?.kind === 'add'}
+{#if openWindow?.kind === 'paste'}
+	<PastePostingModal
+		onextracted={(suggestion: ExtractedJob) => show({ kind: 'add', suggestion })}
+		onmanual={() => show({ kind: 'add' })}
+		onclose={close}
+	/>
+{:else if openWindow?.kind === 'add'}
 	<Modal title="Add application" onclose={close}>
-		<ApplicationForm onsaved={(name) => finish(`Added ${name}`)} oncancel={close} />
+		<ApplicationForm
+			suggestion={openWindow.suggestion}
+			onsaved={(name) => finish(`Added ${name}`)}
+			oncancel={close}
+		/>
 	</Modal>
 {:else if openWindow?.kind === 'edit'}
 	<Modal title="Edit application" onclose={close}>

@@ -23,7 +23,7 @@
 	const progress = [
 		{ name: 'Accounts, with data only you can see', done: true },
 		{ name: 'Add, edit and delete applications', done: true },
-		{ name: 'Paste a posting and have AI fill in the details', done: false },
+		{ name: 'Paste a posting and have AI fill in the details', done: true },
 		{ name: 'Drag-and-drop board with status history', done: false },
 		{ name: 'Dashboard with deadlines and response rate', done: false }
 	];

@@ -29,3 +29,9 @@ export const statusLabels: Record<ApplicationStatus, string> = {
 	offer: 'Offer',
 	rejected: 'Rejected'
 };
+
+// Reading 2027-02-31 gives an invalid date or a different day, so compare with the original text
+export function isRealDate(text: string) {
+	const date = new Date(`${text}T00:00:00Z`);
+	return !isNaN(date.getTime()) && date.toISOString().slice(0, 10) === text;
+}

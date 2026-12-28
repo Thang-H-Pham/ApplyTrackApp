@@ -23,7 +23,8 @@
 	   Buttons and inputs don't inherit this by default. */
 	body,
 	button,
-	input {
+	input,
+	textarea {
 		word-spacing: 0.1em;
 	}
 }
